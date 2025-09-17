@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="myButton">Click me</button>
+
+    <div style="margin-top: 20px">Mouse events</div>
+    <div>Click event</div>
+    <button id="clickButton">Click Me!</button>
+
+    <div>Mouseover</div>
+    <div id="moveArea" style="width: 200px; height: 200px; background-color: lightcoral;"></div>
+
+    <div style="margin-top: 20px">Key events</div>
+    <div>Keyup and Keydown</div>
+    <input type="text" id="keyInput" placeholder="key input"/>
+
+    <div>Keypress</div>
+    <input type="text" id="pressInput" placeholder="press input"/>
+
+    <div style="margin-top: 20px">Submit events</div>
+    <div>Submit event</div>
+    <form id="myForm">
+        <input type="text" id="textInput">
+        <input type="submit" value="Submit">
+    </form>
+
+    <div>Focus event</div>
+    <input type="text" id="textInput2" placeholder="Click here">
+
+    <div style="margin-top: 20px">Window events</div>
+    <div>Scroll event</div>
+    <div style="height: 2000px; background-color: lightblue;">
+        Scroll down
+    </div>
+
+
+    <script>
+        // myButton
+        // Get the button element
+        const button = document.getElementById('myButton');
+
+        // Add event listener for 'click' event
+        button.addEventListener('click', handleButtonClick);
+
+        // Function to handle button click
+        function handleButtonClick() {
+            console.log('Button clicked!');
+        }
+
+        // ------------------------------
+        // Click event
+        document.getElementById('clickButton').addEventListener('click', function() {
+            alert('Button clicked!');
+        });
+
+
+        // ------------------------------
+        //Mouseover
+        const moveArea = document.getElementById('moveArea');
+        moveArea.addEventListener('mousemove', function(event) {
+            console.log(`Mouse coordinates - X: ${event.clientX}, Y: ${event.clientY}`);
+        });
+
+        // ------------------------------
+        // Keyup and Keydown
+        const keyInput = document.getElementById('keyInput');
+        keyInput.addEventListener('keydown', function() {
+            console.log('Key pressed down!');
+        });
+        keyInput.addEventListener('keyup', function() {
+            console.log('Key released!');
+        });
+
+        // ------------------------------
+        //Keypress
+        const pressInput = document.getElementById('pressInput');
+        pressInput.addEventListener('keypress', function() {
+            console.log('Key pressed!');
+        });
+
+
+        // ------------------------------
+        //Submit event
+        document.getElementById('myForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevents the default form submission behavior
+            console.log('Form submitted!');
+        });
+
+        // ------------------------------
+        //Focus event
+        const textInput = document.getElementById('textInput2');
+        textInput.addEventListener('focus', function() {
+            console.log('Input focused');
+        });
+        textInput.addEventListener('blur', function() {
+            console.log('Input blurred');
+        });
+
+        // ------------------------------
+        //Window events
+        // Load event
+        window.addEventListener('load', function() {
+            console.log('Page and all resources loaded');
+        });
+        // Resize event
+        window.addEventListener('resize', function() {
+            console.log('Window resized');
+        });
+        // Scroll event
+        window.addEventListener('scroll', function() {
+            console.log('Document scrolled');
+        });
+    </script>
+</body>
+</html>
