@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        const personJSON = {
+            "name": "John",
+            "age": 30,
+            "email": "john@gmail.com",
+            "address": {
+                "street": "123 Main St",
+                "city": "Anytown",
+                "country": "USA"
+            },
+            "tags": ["JavaScript", "Node.js", "Web Development"],
+            "isStudent": false,
+            "workExperience": null
+        }
+
+        // Convert the json object to string
+        // JSON.stringify() converts the JavaScript object personJSON into a JSON string.
+        const jsonString = JSON.stringify(personJSON);
+        console.log(jsonString)
+    </script>
+</body>
+</html>

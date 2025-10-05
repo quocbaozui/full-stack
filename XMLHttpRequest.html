@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="loadUserBtn">Load</button>
+    <ul id="userList"></ul>
+
+    <script>
+        const loadBtn = document.getElementById("loadUserBtn")
+        const userList = document.getElementById("userList")
+
+        loadBtn.addEventListener("click", () => {
+            const xhr = new XMLHttpRequest
+            // define the request
+            xhr.open("get", "https://jsonplaceholder.typicode.com/todos", true)
+
+            // handle respond
+            xhr.onload =  function() {
+                if (xhr.status >= 200 && xhr.status < 400) {
+                    var users = JSON.parse(xhr.responseText)
+                    displayUser(users)
+                } else {
+                    console.error("Có lỗi khi tải dữ liệu: " + xhr.status);
+                }
+                
+            }
+
+            // handle error
+            xhr.onerror = function() {
+                console.error("Network error")
+            }
+
+            xhr.send()
+        })
+        
+        function displayUser(data) {
+            data.forEach(item => {
+                const li = document.createElement('li')
+                li.textContent = item.title
+                userList.appendChild(li)
+            })
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strings</title>
+</head>
+<body>
+    
+    <script>
+
+        // String Concatenation
+        const firstName='Peter';
+        const greeting = 'Hello, ' + firstName + '!';
+        console.log(greeting); // Hello, Peter!
+
+        // String Length
+        const message1 = "This is a message.";
+        const Stringlength1 = message1.length;
+        const message2 = "Thisisamessage";
+        const Stringlength2 = message2.length;
+        console.log(Stringlength1); // 18
+        console.log(Stringlength2) // 14
+
+        // Accessing Characters
+        const text = "JavaScript";
+        const firstCharacter = text[0]; 
+        console.log(firstCharacter) // J
+
+        // toLowerCase and toUpperCase
+        const text2 = "Hello, World!";
+        const lowercaseText = text2.toLowerCase(); // "hello, world!"
+        const uppercaseText = text2.toUpperCase(); // "HELLO, WORLD!"
+        console.log('The lowercase  for text is ',lowercaseText); // The lowercase  for text is  hello, world!
+        console.log('The uppercase  for text is ',uppercaseText); // The uppercase  for text is  HELLO, WORLD!
+
+        // indexOf() method
+        // indexOf returns the index of the first occurrence of a specified substring within a string. 
+        // It returns -1 if the substring is not found.
+        const sentence = "The quick brown fox jumps over the lazy dog.";
+        const indexOfFox = sentence.indexOf("fox"); 
+        console.log(indexOfFox); // 16
+
+        // includes() method
+        // includes returns a boolean indicating whether a specified substring is found within a string, returning true if found and false if not.
+        const sentence2 = "The quick brown fox jumps over the lazy dog.";
+        const hasFox = sentence2.includes("fox"); 
+        console.log(hasFox); // true
+
+        // substring() methods
+        // substring extracts characters from a string between two specified indices. It means extracting a substring from the text starting at index 0 and ending at index 5 (excluding index 5).
+        const text3 = "Hello, World!";
+        const subText1 = text3.substring(0, 5); 
+        console.log(subText1); // "Hello"
+
+        // slice() method
+        // slice extracts a section of a string and returns it as a new string, specifying the start and end positions. It means extracting a substring from the text starting at index 7 until the end of the string.
+        const text4 = "Hello, World!";
+        const subText2 = text4.slice(7);        
+        console.log(subText2); // "World!"
+
+        // substr() method
+        // substr extracts a specified number of characters from a string, starting at a specified index.It means extracting a substring from the text starting at the 7th index and including 5 characters.
+        const text5 = "Hello, World!";
+        const subText3 = text5.substr(7, 5);    
+        console.log(subText3); // "World"
+
+        // Replacing Substrings
+        // The replace method allows you to replace substrings with new values.
+        const text6 = "Hello, World!";
+        const updatedText = text6.replace("World", "Universe"); 
+        console.log(updatedText);
+
+        // Splitting Strings
+        const csvData = "Alice,25,New York;Bob,30,Los Angeles;Charlie,28,Chicago";
+        const peopleArray = csvData.split(';');
+        console.log(peopleArray); // ['Alice,25,New York', 'Bob,30,Los Angeles', 'Charlie,28,Chicago']
+
+        // trim()method
+        // The trim method removes leading and trailing whitespace from a string.
+        const text7 = "   Trim me!   ";
+        console.log(text7.length); // 14
+        const trimmedText = text7.trim();
+        console.log(trimmedText.length); // 8
+    </script>
+</body>
+</html>

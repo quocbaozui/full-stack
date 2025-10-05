@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Restaurant Menu</title>
+</head>
+<body>
+ <h1>Restaurant Menu Iteration</h1>
+    <h2>Breakfast Menu</h2>
+    <div id="breakfastTotalItems"></div>
+    <div id="breakfastMenuItems"></div>
+
+    <h2>Breakfast Menu 2</h2>
+    <div id="breakfastMenu2Items"></div>
+
+    <h2>Main Course Menu</h2>
+    <div id="maincourseTotalItems"></div>
+    <div id="maincourseMenuItems"></div>
+
+    <h2>Dessert Menu</h2>
+    <div id="dessertTotalItems"></div>
+    <div id="dessertMenuItems"></div>
+    <script >
+        // map tạo 1 mảng mới cung cấp hàm cho mỗi phần tử trong mảng.
+        // Có thể thay đổi dữ liệu mà không cần sửa đổi mảng gốc 
+        const breakfastMenu = ['Pancakes', 'Eggs Benedict', 'Oatmeal', 'Frittata'];
+        const breakfastMenu2 = ['Pancakes- $12', 'Eggs Benedict -$22.99', 'Oatmeal -$21.99', 'Frittata -$15'];
+        const mainCourseMenu = ['Steak', 'Pasta', 'Burger', 'Salmon'];
+        const dessertMenu = ['Cake', 'Ice Cream', 'Pudding', 'Fruit Salad'];
+
+        const breakfastMenuItemsHTML = breakfastMenu.map((item, index) => 
+            `<p>Item ${index + 1}: ${item}</p>`
+        ).join('');
+
+        document.getElementById('breakfastMenuItems').innerHTML = breakfastMenuItemsHTML;
+
+        const breakfastMenu2ItemsHTML = breakfastMenu2.map((item, index) => (
+            `<p>Item ${index + 1}: ${item}</p>`
+        )).join('');
+        document.getElementById('breakfastMenu2Items').innerHTML = breakfastMenu2ItemsHTML;
+
+        // forEach cung cấp 1 hàm cho mỗi phần tử mà không tạo mảng mới
+        let mainCourseItem = "";
+        mainCourseMenu.forEach((item, index) => {
+            mainCourseItem += `<p>Item ${index + 1}: ${item}</p>`
+        })
+        document.getElementById('maincourseMenuItems').innerHTML = mainCourseItem;
+
+        // for
+        let dessertItem = "";
+        for (i = 0; i < dessertMenu.length; i++) {
+            dessertItem += `<p>Item ${i + 1}: ${dessertMenu[i]}</p>`
+        }
+        document.getElementById('dessertMenuItems').innerHTML = dessertItem;
+
+        // filter tạo một mảng mới chứa các phần tử vượt qua một điều kiện được chỉ định
+        // Dùng để trích suất dữ liệu từ mảng
+
+        const products = [
+            {
+                name: "Keyboard", price: 50
+            },{
+                name: "Mouse", price: 100
+            },{
+                name: "Laptop", price: 300
+            }
+        ];
+
+        function filterProductByPriceRange(products, minPrice, maxPrice) {
+            return products.filter((product) => product.price >= minPrice &&  product.price <= maxPrice)
+        }
+
+        const filterProducts = filterProductByPriceRange(products, 50, 100);
+
+        filterProducts.forEach((product) => {
+            console.log(product)
+        })
+            
+        // Reduce cho phép giảm một mảng thành một giá trị duy nhất
+        // áp dụng một hàm cho mỗi  phần tử
+        
+        const orderPrices = [50, 70, 20, 30];
+
+        // total: giá trị tích lũy sau mỗi lần lặp
+        // price: phần tử hiện tại trong mảng
+        // 0: giá trị khởi tạo ban đầu cho total
+        const totalOrderPrices = orderPrices.reduce((total, price) => 
+            total += price, 0
+        )
+        console.log(totalOrderPrices)
+
+        // Find trả về phần tử đầu tiên trong mảng 
+        // thỏa một điều kiện được chỉ định
+        // Sẽ trả về undefined nếu không tìm được
+        // Hữu ích cho việc tìm kiếm dữ liệu cụ thể
+
+        const employees = [{
+            id: 1,
+            name: "Nguyen Van A",
+            phone: "0901234567",
+            address: "123 Nguyen Trai, Ha Noi"
+        },
+        {
+            id: 2,
+            name: "Tran Thi B",
+            phone: "0912345678",
+            address: "45 Le Loi, Ho Chi Minh City"
+        },
+        {
+            id: 3,
+            name: "Le Van C",
+            phone: "0923456789",
+            address: "78 Tran Hung Dao, Da Nang"
+        },]
+        const employee = employees.find((e) => e.id === 2);
+        console.log(employee)
+
+    </script>
+</body>
+</html>

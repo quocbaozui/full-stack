@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOM example</title>
+</head>
+<body>
+    <button id="alertButton">Show alert</button>
+    <button id="openWindowButton">Open Window</button>
+    <button id="navigateButton">Go back</button>
+    <button id="navigateButton2">Go forward</button>
+    <button id="changeURLButton">Change URL</button>
+
+    <script>
+
+        // Access HTML elements
+        const alertButton =  document.getElementById("alertButton")
+        const openWindowButton = document.getElementById("openWindowButton")
+        const navigateButton =  document.getElementById("navigateButton")
+        const navigateButton2 =  document.getElementById("navigateButton")
+        const changeURLButton =  document.getElementById("changeURLButton")
+
+        // Attach event listeners
+
+        alertButton.addEventListener('click', () => {
+            window.alert("Hello, this is an alert")
+        })
+
+        openWindowButton.addEventListener('click', () => {
+            window.open('https://www.google.com/search?q=gg+dich&oq=gg&gs_lcrp=EgZjaHJvbWUqCAgAEEUYJxg7MggIABBFGCcYOzIGCAEQRRg5MgYIAhBFGEAyDAgDECMYJxiABBiKBTINCAQQABiDARixAxiABDINCAUQABiDARixAxiABDINCAYQABiDARixAxiABDINCAcQABiDARixAxiABNIBBzcyM2owajeoAgiwAgHxBaUJFyTz4cb7&sourceid=chrome&ie=UTF-8', "_blank")
+        })
+
+        navigateButton.addEventListener("click", () => {
+            history.back() // navigate back one page in the user's  browsing history
+        })
+
+        navigateButton2.addEventListener("click", () => {
+            history.forward() // navigate forward one page in the user's  browsing history
+        })
+
+        changeURLButton.addEventListener('click', () => {
+            location.href = "https://www.youtube.com/"
+        })
+
+        const screenWidth = screen.width;
+        console.log("Screen width: " + screenWidth)
+        const screenHeight = screen.height;
+        console.log("Screen height: " + screenHeight)
+
+        const browserName = navigator.appName;
+        console.log(browserName)
+        const browserVersion = navigator.appVersion;
+        console.log(browserVersion)
+    </script>
+</body>
+</html>
